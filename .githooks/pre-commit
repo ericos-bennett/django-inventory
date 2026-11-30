@@ -21,6 +21,5 @@ for file in $staged_files; do
   git add "$(pwd)/$file"
 done
 
-echo
 echo ">>> Pre-commit git hook finished"
 echo
