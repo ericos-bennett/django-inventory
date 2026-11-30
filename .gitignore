@@ -12,6 +12,7 @@ lerna-debug.log*
 __pycache__/
 *.py[cod]
 *$py.class
+db.sqlite3
 
 # Frontend
 node_modules
