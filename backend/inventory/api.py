@@ -1,18 +1,29 @@
-from ninja import NinjaAPI
+from ninja import NinjaAPI, Query
 
 from .models import Category, Tag, Product
-from .schemas import CategorySchema, TagSchema, ProductSchema
+from .schemas import CategorySchema, TagSchema, ProductSchema, ProductFilter
 
 api = NinjaAPI()
 
 
 @api.get("/products/", response=list[ProductSchema])
-def list_products(request):
-    return (
+def list_products(request, filters: Query[ProductFilter]):
+    products = (
         Product.objects.select_related("category")
         .prefetch_related("tags")
         .order_by("name")
     )
+
+    if filters.search:
+        products = products.filter(description__icontains=filters.search)
+
+    if filters.category is not None:
+        products = products.filter(category_id=filters.category)
+
+    if filters.tags:
+        products = products.filter(tags__id__in=filters.tags).distinct()
+
+    return products
 
 
 @api.get("/categories/", response=list[CategorySchema])

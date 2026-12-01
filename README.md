@@ -6,9 +6,10 @@ Simple inventory page built with Django and React
 ### Requirements
 - Python `3.15.2`
 - SQLite CLI (sqlite3) `3.54.1`
+- Node `25.2.0`
 
 ### 1. Backend
-Run the below to create a virtual environment, install dependencies, run migrations, seed the SQLite database, and run the dev server.
+Run the below to create a virtual environment, install dependencies, run migrations, seed the SQLite database, and run the backend dev server.
 ```
 cd backend
 python3 -m venv .venv
@@ -20,7 +21,16 @@ python manage.py runserver
 ```
 You can view OpenAPI spec at http://127.0.0.1:8000/api/docs.
 
-### 2. Git Hooks (Optional)
+### 2. Frontend
+Run the below to install dependencies and run the frontend dev server.
+```
+cd frontend
+npm install
+npm run dev
+```
+You can view the app at http://localhost:5173.
+
+### 3. Git Hooks (Optional)
 This project uses git hooks for pre-commit formatting. Run the below command once at the repository root to benefit from them. See https://git-scm.com/book/en/v2/Customizing-Git-Git-Hooks to learn more.
 ```
 git config core.hooksPath .githooks

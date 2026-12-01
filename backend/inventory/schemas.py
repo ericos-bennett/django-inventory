@@ -17,3 +17,9 @@ class ProductSchema(Schema):
     description: str
     category: CategorySchema
     tags: list[TagSchema]
+
+
+class ProductFilter(Schema):
+    search: str = ""
+    category: int | None = None
+    tags: list[int] | None = None
