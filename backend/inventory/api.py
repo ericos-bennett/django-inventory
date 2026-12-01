@@ -6,7 +6,7 @@ from .schemas import CategorySchema, TagSchema, ProductSchema, ProductFilter
 api = NinjaAPI(title="Restaurant Inventory API")
 
 
-@api.get("/products/", response=list[ProductSchema])
+@api.get("/products/", response=list[ProductSchema], tags=["Products"])
 def list_products(request, filters: Query[ProductFilter]):
     products = (
         Product.objects.select_related("category")
@@ -26,11 +26,11 @@ def list_products(request, filters: Query[ProductFilter]):
     return products
 
 
-@api.get("/categories/", response=list[CategorySchema])
+@api.get("/categories/", response=list[CategorySchema], tags=["Categories"])
 def list_categories(request):
     return Category.objects.order_by("name")
 
 
-@api.get("/tags/", response=list[TagSchema])
+@api.get("/tags/", response=list[TagSchema], tags=["Tags"])
 def list_tags(request):
     return Tag.objects.order_by("name")
