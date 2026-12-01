@@ -18,6 +18,7 @@ python manage.py migrate
 sqlite3 -bail db.sqlite3 "PRAGMA foreign_keys=ON;" ".read seed.sql"
 python manage.py runserver
 ```
+You can view OpenAPI spec at http://127.0.0.1:8000/api/docs.
 
 ### 2. Git Hooks (Optional)
 This project uses git hooks for pre-commit formatting. Run the below command once at the repository root to benefit from them. See https://git-scm.com/book/en/v2/Customizing-Git-Git-Hooks to learn more.
