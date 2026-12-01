@@ -3,7 +3,7 @@ from ninja import NinjaAPI, Query
 from .models import Category, Tag, Product
 from .schemas import CategorySchema, TagSchema, ProductSchema, ProductFilter
 
-api = NinjaAPI()
+api = NinjaAPI(title="Restaurant Inventory API")
 
 
 @api.get("/products/", response=list[ProductSchema])

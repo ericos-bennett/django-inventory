@@ -1,4 +1,5 @@
-from ninja import Schema
+from ninja import Schema, Field
+from pydantic.json_schema import SkipJsonSchema
 
 
 class CategorySchema(Schema):
@@ -20,6 +21,10 @@ class ProductSchema(Schema):
 
 
 class ProductFilter(Schema):
-    search: str = ""
-    category: int | None = None
-    tags: list[int] | None = None
+    search: str | SkipJsonSchema[None] = Field(
+        None, description="Text to find in product descriptions."
+    )
+    category: int | SkipJsonSchema[None] = Field(None, description="Category ID.")
+    tags: list[int] | SkipJsonSchema[None] = Field(
+        None, description="Tag IDs. Products must have all of them."
+    )
