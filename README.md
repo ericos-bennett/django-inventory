@@ -1,6 +1,11 @@
 # django-inventory
 Simple inventory page built with Django and React
 
+## Assumptions
+1. When multiple tags are selected to filter, a product must have all of them to be returned
+2. Likewise, if category, tag, and description filters are applied together, only products that meet all criteria are returned
+
+
 ## Local Setup
 
 ### Requirements

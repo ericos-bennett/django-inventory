@@ -20,8 +20,8 @@ def list_products(request, filters: Query[ProductFilter]):
     if filters.category is not None:
         products = products.filter(category_id=filters.category)
 
-    if filters.tags:
-        products = products.filter(tags__id__in=filters.tags).distinct()
+    for tag_id in filters.tags or []:
+        products = products.filter(tags__id=tag_id)
 
     return products
 
