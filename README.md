@@ -1,9 +1,11 @@
 # django-inventory
 Simple inventory page built with Django and React
 
-## Assumptions
+## Functional Details
 1. When multiple tags are selected to filter, a product must have all of them to be returned
 2. Likewise, if category, tag, and description filters are applied together, only products that meet all criteria are returned
+3. As per our spec, the UI text input searches the product `description` fields only, not `name`
+4. The `FILTER` button must be clicked to server-side load products matching the selected category, tag(s), and/or description
 
 ## AI Attribution
 No agentic AI coding tools were used for this project. I leveraged Claude Chat to help bootstrap the frameworks and act as a sounding board for some implemetation decisions. The frontend App.tsx was largely AI-generated.
