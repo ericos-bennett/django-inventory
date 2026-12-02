@@ -1,3 +1,4 @@
+PRAGMA foreign_keys=ON;
 BEGIN;
 INSERT INTO inventory_category(id,name) VALUES(1,'Appetizers');
 INSERT INTO inventory_category(id,name) VALUES(2,'Salads');

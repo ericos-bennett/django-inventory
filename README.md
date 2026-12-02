@@ -25,7 +25,7 @@ python3 -m venv .venv
 source .venv/bin/activate
 python -m pip install -r requirements.txt
 python manage.py migrate 
-sqlite3 -bail db.sqlite3 "PRAGMA foreign_keys=ON;" ".read seed.sql"
+sqlite3 -bail db.sqlite3 < seed.sql
 python manage.py runserver
 ```
 You can view OpenAPI spec at http://127.0.0.1:8000/api/docs.
